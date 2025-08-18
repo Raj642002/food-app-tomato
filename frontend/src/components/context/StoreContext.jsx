@@ -113,11 +113,12 @@
  import { createContext, useEffect, useState } from "react";
 import axios from "axios";
 
+
 export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItems, setCartItems] = useState({});
-  const url = "http://localhost:4000" || "https://food-app-tomato.onrender.com";
+  const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
   const [token, setToken] = useState(localStorage.getItem("token") || "");
   const [food_list, setFoodList] = useState([]);
   const [showLogin, setShowLogin] = useState(false); // ✅ new
